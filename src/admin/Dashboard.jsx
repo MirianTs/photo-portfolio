@@ -316,6 +316,8 @@ function Dashboard() {
               value={photo.category}
               onFocus={() => (categoryBeforeEdit.current = photo.category)}
               onChange={(e) => handleCategoryChange(photo, e.target.value)}
+              // Enter leaves the field, which saves it through onBlur.
+              onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
               onBlur={() => handleCategorySave(photo)}
             />
             <button
