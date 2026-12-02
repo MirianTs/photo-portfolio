@@ -36,26 +36,26 @@ function Admin() {
 
   if (!supabase) {
     return (
-      <div className="admin-shell admin-center">
+      <main className="admin-shell admin-center">
         <p className="admin-error" role="alert">
           Supabase is not configured — see .env.example.
         </p>
-      </div>
+      </main>
     )
   }
 
   if (session === undefined) {
     return (
-      <div className="admin-shell admin-center">
+      <main className="admin-shell admin-center">
         <p role="status">Loading…</p>
-      </div>
+      </main>
     )
   }
 
   return (
-    <div className="admin-shell">
+    <main className="admin-shell">
       {session ? <Dashboard /> : <Login />}
-    </div>
+    </main>
   )
 }
 
