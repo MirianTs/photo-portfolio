@@ -138,6 +138,13 @@
   outline-offset: 2px;
 }
 
+/* The label is not a button, so .admin-btn:disabled never matches it; dim it
+   while its file input is disabled during an upload. */
+.admin-upload-btn:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .admin-hint {
   font-size: 14px;
   margin-bottom: 16px;
