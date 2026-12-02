@@ -91,6 +91,7 @@ src/App.jsx           Public page layout (sections)
 src/components/       Navbar, Hero, Gallery, About, Contact, Reveal
 src/admin/            Admin login and dashboard
 src/lib/              Supabase client and small shared helpers
+src/assets/           Navbar logo image (bundled by Vite)
 tests/                Unit tests for the helpers in src/lib (node --test)
 supabase/schema.sql   Database table and access policies
 .github/workflows/    deploy.yml (GitHub Pages) and daily-commit.yml (activity log)
