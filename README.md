@@ -68,7 +68,7 @@ with the Supabase user. From there you can:
 
 - upload one or more photos into a category (a blank category becomes
   `uncategorized`),
-- rename a photo's category,
+- rename a photo's category (saved when you press Enter or leave the field),
 - drag cards to change the gallery order,
 - delete photos (removes both the file and the database row).
 
