@@ -46,6 +46,8 @@ function Dashboard() {
 
     setUploading(true)
     setError('')
+    // Collect every failed file so one error message does not hide another.
+    const problems = []
 
     try {
       // Ask the database for the current last position instead of trusting the
@@ -64,7 +66,7 @@ function Dashboard() {
         // accept="image/*" is only a hint: the file picker's "All files" option
         // and drag-and-drop onto the input can still hand over other files.
         if (!file.type.startsWith('image/')) {
-          setError(`${file.name} is not an image and was skipped.`)
+          problems.push(`${file.name} is not an image and was skipped.`)
           continue
         }
 
@@ -77,7 +79,7 @@ function Dashboard() {
           .upload(storagePath, file, { cacheControl: '31536000' })
 
         if (uploadError) {
-          setError(uploadError.message)
+          problems.push(`${file.name}: ${uploadError.message}`)
           continue
         }
 
@@ -91,7 +93,7 @@ function Dashboard() {
         })
 
         if (insertError) {
-          setError(insertError.message)
+          problems.push(`${file.name}: ${insertError.message}`)
           // Without a row the file would never show up, so don't leave it in storage.
           await supabase.storage.from('photos').remove([storagePath])
           continue
@@ -100,8 +102,9 @@ function Dashboard() {
       }
     } catch (err) {
       // A dropped connection throws instead of returning an error object.
-      setError(err instanceof Error ? err.message : 'Upload failed.')
+      problems.push(err instanceof Error ? err.message : 'Upload failed.')
     } finally {
+      if (problems.length) setError(problems.join(' '))
       setUploading(false)
       e.target.value = ''
       loadPhotos()
