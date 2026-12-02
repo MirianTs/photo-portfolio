@@ -73,7 +73,13 @@
   padding: 0;
   background: var(--bg-elevated);
   cursor: pointer;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  /* This shorthand replaces the .reveal transition, so repeat its fade-in
+     (with the stagger delay) next to the hover effects. */
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .gallery-item:hover {
