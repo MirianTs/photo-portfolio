@@ -1,0 +1,9 @@
+# Normalise line endings so Windows checkouts do not produce noisy diffs.
+* text=auto eol=lf
+
+# Binary assets: never touch their bytes.
+*.jpg binary
+*.jpeg binary
+*.JPG binary
+*.png binary
+*.ico binary
