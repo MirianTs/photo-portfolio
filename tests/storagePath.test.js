@@ -27,3 +27,8 @@ test('falls back to "file" when nothing safe is left', () => {
 test('keeps letter case, dots, underscores and dashes', () => {
   assert.equal(safePathPart('My.Photo_v2-final.PNG'), 'My.Photo_v2-final.PNG')
 })
+
+test('turns path separators into dashes so a name cannot escape its folder', () => {
+  assert.equal(safePathPart('../../etc/passwd'), '..-..-etc-passwd')
+  assert.equal(safePathPart('a/b\c'), 'a-b-c')
+})
