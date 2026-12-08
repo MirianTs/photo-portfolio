@@ -30,5 +30,5 @@ test('keeps letter case, dots, underscores and dashes', () => {
 
 test('turns path separators into dashes so a name cannot escape its folder', () => {
   assert.equal(safePathPart('../../etc/passwd'), '..-..-etc-passwd')
-  assert.equal(safePathPart('a/b\c'), 'a-b-c')
+  assert.equal(safePathPart('a/b\\c'), 'a-b-c')
 })
