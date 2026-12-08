@@ -97,3 +97,9 @@ supabase/schema.sql   Database table and access policies
 .github/workflows/    deploy.yml (GitHub Pages) and daily-commit.yml (activity log)
 public/               Static files copied as-is (favicons)
 ```
+
+## Contributing
+
+Before pushing, run `npm run lint`, `npm test` and `npm run build`; the deploy
+workflow runs the same checks. `.editorconfig` sets indentation and line
+endings (LF), and `.gitattributes` keeps them consistent on Windows.
