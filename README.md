@@ -18,7 +18,7 @@ through the photos and Escape closes it.
 
 ## Getting started
 
-Requirements: Node.js 20.19+ or 22.12+ (the versions Vite 8 supports; CI uses 22).
+Requirements: Node.js 20.19+ or 22.12+ (the versions Vite 8 supports; CI uses 22). `.nvmrc` pins 22 for `nvm use` / `fnm use`.
 
 ```sh
 npm install
